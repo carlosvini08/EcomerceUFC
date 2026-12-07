@@ -34,18 +34,6 @@ sql/banco.sql             -> criação das tabelas + dados iniciais
 integrantes.txt           -> nomes e matrículas da equipe
 ```
 
-## O que a 3ª entrega cobre
-
-| Requisito | Onde |
-|---|---|
-| **1.** Atualização da 2ª entrega | Tudo da entrega anterior continua funcionando: cadastro de cliente, login/logout, sessão, filtros de segurança |
-| **2.** Interface exclusiva do administrador | Protegida por `filtro/AdministradorFilter` (bloqueia `/admin/*` para quem não está logado como administrador) |
-| **2.1.** CRUD de **produtos** | `/admin/ListarProdutos` (consulta) · `/admin/ProdutoForm` + `/admin/SalvarProduto` (inserção/alteração) · `/admin/ExcluirProduto` (remoção). Inclui **upload de foto** do produto (opcional, com opção de remover a foto atual) |
-| **2.2.** CRUD de **categorias** | `/admin/ListarCategorias` (consulta) · `/admin/CategoriaForm` + `/admin/SalvarCategoria` (inserção/alteração) · `/admin/ExcluirCategoria` (remoção — bloqueada se houver produtos vinculados) |
-| **2.3.** Alteração dos dados pessoais e exclusão do próprio cadastro | `/secure/UsuarioForm` → `/secure/AtualizarUsuario` e `/secure/RemoverUsuario` (botão "Excluir Meu Cadastro" em `principal.jsp`, com confirmação) |
-| **3.1.** Página inicial com os produtos em estoque, descrição e preço | `index.jsp` + `controle/inicio/InicioServlet` (lista apenas produtos com `quantidade > 0` agrupados por categoria, com destaque para a descrição e o preço) |
-| **3.1.1.** Dados recuperados do banco | `ProdutoDAO.listarEmEstoque()` e `CategoriaDAO.listar()` (consultas ao PostgreSQL) |
-
 ## O que a 4ª entrega acrescenta
 
 | Requisito | Onde |
@@ -57,15 +45,6 @@ integrantes.txt           -> nomes e matrículas da equipe
 | **Cliente: minhas compras** | `/secure/MinhasCompras` → `secure/minhasCompras.jsp` |
 | **Administrador: compras de todos** | `/admin/ListarCompras` → `admin/listarCompras.jsp` (visualizar e excluir) |
 | **Relatórios gerenciais (PDF)** | `/admin/RelatorioProdutosFaltantes` e `/admin/RelatorioVendas` |
-
-### Bibliotecas adicionadas
-
-Para a 4ª entrega foram adicionadas duas dependências, ambas já usadas no código de referência do professor:
-
-- **Gson** (`com.google.code.gson:gson`) — serializa a lista de itens do carrinho em JSON para guardar no cookie. Sem ele seria preciso escrever uma serialização manual (propensa a erros) ou guardar o carrinho na sessão (que se perde ao logar, pois o `LoginServlet` invalida a sessão anônima).
-- **Apache PDFBox** (`org.apache.pdfbox:pdfbox`) — gera os relatórios gerenciais em PDF, no mesmo formato do exemplo do professor.
-
-O painel do administrador fica em **`/secure/principal.jsp`** (seção "Gabinete do Xerife"), com atalhos para Produtos, Categorias, Compras e Relatórios.
 
 ### Upload de imagens
 

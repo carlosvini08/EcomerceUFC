@@ -22,16 +22,20 @@
 
     <% if (usuario.getAdministrador()) { %>
     <h2 style="margin-top: 35px;">Gabinete do Xerife</h2>
-    <p class="dica">Gerenciamento do armazém e próximas entregas:</p>
+    <p class="dica">Gerenciamento do armazém, das compras e dos relatórios:</p>
     <div class="acoes">
         <a class="nav-btn" href="<%= contexto %>/admin/ListarCategorias">Categorias</a>
         <a class="nav-btn" href="<%= contexto %>/admin/ListarProdutos">Produtos</a>
-        <span class="nav-btn em-breve">Compras</span>
-        <span class="nav-btn em-breve">Relatórios</span>
+        <a class="nav-btn" href="<%= contexto %>/admin/ListarCompras">Compras</a>
+        <a class="nav-btn" href="<%= contexto %>/admin/RelatorioProdutosFaltantes">Produtos em Falta (PDF)</a>
+        <a class="nav-btn" href="<%= contexto %>/admin/RelatorioVendas">Vendas (PDF)</a>
     </div>
     <% } else { %>
     <h2 style="margin-top: 35px;">Minhas Compras</h2>
-    <p class="dica">O histórico de compras estará disponível na próxima entrega.</p>
+    <p class="dica">Consulte o histórico das suas compras:</p>
+    <div class="acoes">
+        <a class="nav-btn" href="<%= contexto %>/secure/MinhasCompras">Ver Minhas Compras</a>
+    </div>
     <% } %>
 
     <form action="<%= contexto %>/secure/RemoverUsuario" method="post"

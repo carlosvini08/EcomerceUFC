@@ -50,7 +50,11 @@ if (produtos == null) {
         <div class="price"><%= Html.preco(p.getPreco()) %></div>
         <div class="estoque">Em estoque: <%= p.getQuantidade() %></div>
         <div class="action-btns">
-            <button class="buy-btn" onclick="adicionar(this)">Encomendar</button>
+            <form action="<%= contexto %>/CarrinhoAdicionarItem" method="post" class="form-encomendar">
+                <input type="hidden" name="produtoId" value="<%= p.getId() %>">
+                <input type="number" name="quantidade" value="1" min="1" max="<%= p.getQuantidade() %>" class="qtd-carrinho" aria-label="Quantidade de <%= Html.escapar(p.getDescricao()) %>">
+                <button type="submit" class="buy-btn">Encomendar</button>
+            </form>
             <button class="fav-btn" onclick="favoritar(this)" aria-label="Favoritar">★</button>
         </div>
     </div>

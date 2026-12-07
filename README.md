@@ -12,18 +12,22 @@ src/main/java/
     categoria/ Categoria, CategoriaDAO
     produto/  Produto, ProdutoDAO
     venda/    Venda, VendaProduto, VendaDAO
+    carrinho/ CarrinhoItem, CarrinhoCookie (carrinho em cookie/JSON)
   controle/               -> camada CONTROLLER (servlets)
     acesso/    LoginServlet, LogoutServlet
     inicio/    InicioServlet (catálogo da página inicial)
     usuario/   InserirCliente, UsuarioForm, AtualizarUsuario, RemoverUsuario, ValidacaoUsuario
     produto/   ListarProdutos, ProdutoForm, ListarProdutoForm, SalvarProduto, ExcluirProduto, MostrarFotoProduto
     categoria/ ListarCategorias, CategoriaForm, ListarCategoriaForm, SalvarCategoria, ExcluirCategoria
+    carrinho/  CarrinhoAdicionarItem, CarrinhoAlterarQuantidade, CarrinhoRemoverItem
+    venda/     EfetivarCompra, MinhasCompras, ListarCompras, ExcluirCompra
+    relatorio/ RelatorioProdutosFaltantes, RelatorioVendas (PDF)
   filtro/                 -> SegurancaFilter (/secure/*), AdministradorFilter (/admin/*)
-  util/Html.java          -> escape de HTML (proteção contra XSS) e formatação de preço
+  util/                   -> Html.java (escape/formatação) e RelatorioPdf.java (PDF)
 src/main/webapp/          -> camada VIEW
   index.jsp  login.jsp  novoCliente.jsp  carrinho.jsp
-  admin/    listarProduto.jsp  formProduto.jsp  listarCategoria.jsp  formCategoria.jsp
-  secure/   principal.jsp  alterarUsuario.jsp   (exigem sessão)
+  admin/    listarProduto.jsp  formProduto.jsp  listarCategoria.jsp  formCategoria.jsp  listarCompras.jsp
+  secure/   principal.jsp  alterarUsuario.jsp  minhasCompras.jsp   (exigem sessão)
   cabecalho.jsp  rodape.jsp  css/estilo.css  js/validacao.js  js/catalogo.js
   WEB-INF/web.xml         -> mapeamento de servlets e filtros
 sql/banco.sql             -> criação das tabelas + dados iniciais
@@ -42,7 +46,26 @@ integrantes.txt           -> nomes e matrículas da equipe
 | **3.1.** Página inicial com os produtos em estoque, descrição e preço | `index.jsp` + `controle/inicio/InicioServlet` (lista apenas produtos com `quantidade > 0` agrupados por categoria, com destaque para a descrição e o preço) |
 | **3.1.1.** Dados recuperados do banco | `ProdutoDAO.listarEmEstoque()` e `CategoriaDAO.listar()` (consultas ao PostgreSQL) |
 
-O painel do administrador fica em **`/secure/principal.jsp`** (seção "Gabinete do Xerife"), com atalhos para Produtos e Categorias.
+## O que a 4ª entrega acrescenta
+
+| Requisito | Onde |
+|---|---|
+| **Carrinho de compras** | `/CarrinhoAdicionarItem` (adicionar) · `/CarrinhoAlterarQuantidade` (atualizar) · `/CarrinhoRemoverItem` (remover) — guardado num cookie (JSON/Gson), por isso sobrevive ao login |
+| **Página inicial com "Encomendar"** | `index.jsp` envia o produto ao carrinho por um formulário |
+| **Página do carrinho** | `carrinho.jsp` (alterar quantidade, remover itens, total e finalizar) |
+| **Efetivação da compra** | `/secure/EfetivarCompra` (exige sessão válida; relê os preços do banco e baixa o estoque de forma atômica) |
+| **Cliente: minhas compras** | `/secure/MinhasCompras` → `secure/minhasCompras.jsp` |
+| **Administrador: compras de todos** | `/admin/ListarCompras` → `admin/listarCompras.jsp` (visualizar e excluir) |
+| **Relatórios gerenciais (PDF)** | `/admin/RelatorioProdutosFaltantes` e `/admin/RelatorioVendas` |
+
+### Bibliotecas adicionadas
+
+Para a 4ª entrega foram adicionadas duas dependências, ambas já usadas no código de referência do professor:
+
+- **Gson** (`com.google.code.gson:gson`) — serializa a lista de itens do carrinho em JSON para guardar no cookie. Sem ele seria preciso escrever uma serialização manual (propensa a erros) ou guardar o carrinho na sessão (que se perde ao logar, pois o `LoginServlet` invalida a sessão anônima).
+- **Apache PDFBox** (`org.apache.pdfbox:pdfbox`) — gera os relatórios gerenciais em PDF, no mesmo formato do exemplo do professor.
+
+O painel do administrador fica em **`/secure/principal.jsp`** (seção "Gabinete do Xerife"), com atalhos para Produtos, Categorias, Compras e Relatórios.
 
 ### Upload de imagens
 

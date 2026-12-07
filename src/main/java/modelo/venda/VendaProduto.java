@@ -10,6 +10,7 @@ public class VendaProduto {
 
     private Integer vendaId;
     private Integer produtoId;
+    private String produtoDescricao;
     private Double preco;
     private Integer quantidade;
 
@@ -27,6 +28,14 @@ public class VendaProduto {
 
     public void setProdutoId(Integer produtoId) {
         this.produtoId = produtoId;
+    }
+
+    public String getProdutoDescricao() {
+        return produtoDescricao;
+    }
+
+    public void setProdutoDescricao(String produtoDescricao) {
+        this.produtoDescricao = produtoDescricao;
     }
 
     public Double getPreco() {

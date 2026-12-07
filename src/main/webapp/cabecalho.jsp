@@ -3,6 +3,7 @@
     declarar a variável "titulo":  <% String titulo = "Catálogo"; %>
 --%>
 <%@page import="modelo.usuario.Usuario"%>
+<%@page import="modelo.carrinho.CarrinhoCookie"%>
 <%@page import="util.Html"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
@@ -13,6 +14,7 @@
     Usuario usuario = (Usuario) session.getAttribute("usuario");
     String contexto = request.getContextPath();
     String paginaAtual = request.getServletPath();
+    int quantidadeCarrinho = CarrinhoCookie.totalItens(request);
 %>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -30,7 +32,7 @@
 
     <nav>
         <a class="nav-btn<%= paginaAtual.equals("/index.jsp") ? " ativo" : "" %>" href="<%= contexto %>/index.jsp">Início</a>
-        <a class="nav-btn<%= paginaAtual.equals("/carrinho.jsp") ? " ativo" : "" %>" href="<%= contexto %>/carrinho.jsp">Carrinho de Compras: <span id="cart-count">0</span></a>
+        <a class="nav-btn<%= paginaAtual.equals("/carrinho.jsp") ? " ativo" : "" %>" href="<%= contexto %>/carrinho.jsp">Carrinho de Compras: <%= quantidadeCarrinho %></a>
         <% if (usuario == null) { %>
         <a class="nav-btn<%= paginaAtual.equals("/login.jsp") ? " ativo" : "" %>" href="<%= contexto %>/login.jsp">Identificar-se</a>
         <a class="nav-btn<%= paginaAtual.equals("/novoCliente.jsp") ? " ativo" : "" %>" href="<%= contexto %>/novoCliente.jsp">Cadastrar-se</a>
@@ -45,6 +47,12 @@
 <%
     String mensagem = (String) request.getAttribute("mensagem");
     String tipoMensagem = (String) request.getAttribute("tipoMensagem");
+    if (mensagem == null || mensagem.isBlank()) {
+        mensagem = (String) session.getAttribute("mensagem");
+        tipoMensagem = (String) session.getAttribute("tipoMensagem");
+        session.removeAttribute("mensagem");
+        session.removeAttribute("tipoMensagem");
+    }
     if (mensagem != null && !mensagem.isBlank()) {
 %>
 <div class="mensagem <%= tipoMensagem == null ? "" : Html.escapar(tipoMensagem) %>" role="alert"><%= Html.escapar(mensagem) %></div>

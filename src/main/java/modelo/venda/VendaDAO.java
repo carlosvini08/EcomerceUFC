@@ -91,8 +91,12 @@ public class VendaDAO {
 
     private List<Venda> consultar(String filtro, Integer usuarioId) {
         Map<Integer, Venda> vendas = new LinkedHashMap<>();
-        String sql = "SELECT v.id, v.data_hora, v.usuario_id, vp.produto_id, vp.preco, vp.quantidade "
-                + "FROM venda v LEFT JOIN venda_produto vp ON vp.venda_id = v.id "
+        String sql = "SELECT v.id, v.data_hora, v.usuario_id, u.nome AS usuario_nome, "
+                + "vp.produto_id, p.descricao AS produto_descricao, vp.preco, vp.quantidade "
+                + "FROM venda v "
+                + "JOIN usuario u ON u.id = v.usuario_id "
+                + "LEFT JOIN venda_produto vp ON vp.venda_id = v.id "
+                + "LEFT JOIN produto p ON p.id = vp.produto_id "
                 + filtro + " ORDER BY v.data_hora DESC, v.id DESC";
         try (Connection connection = ConexaoBD.getConexao();
                 PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
@@ -108,6 +112,7 @@ public class VendaDAO {
                         venda.setId(id);
                         venda.setDataHora(resultSet.getTimestamp("data_hora").toLocalDateTime());
                         venda.setUsuarioId(resultSet.getInt("usuario_id"));
+                        venda.setUsuarioNome(resultSet.getString("usuario_nome"));
                         vendas.put(id, venda);
                     }
                     int produtoId = resultSet.getInt("produto_id");
@@ -115,6 +120,7 @@ public class VendaDAO {
                         VendaProduto item = new VendaProduto();
                         item.setVendaId(id);
                         item.setProdutoId(produtoId);
+                        item.setProdutoDescricao(resultSet.getString("produto_descricao"));
                         item.setPreco(resultSet.getDouble("preco"));
                         item.setQuantidade(resultSet.getInt("quantidade"));
                         venda.getItens().add(item);

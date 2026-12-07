@@ -76,6 +76,22 @@ footer { text-align: center; border-top: 4px double #3e2723; margin-top: 50px; p
 .acoes .nav-btn { text-align: center; }
 .em-breve { opacity: 0.55; cursor: not-allowed; }
 
+/* ===================== Carrinho ===================== */
+.form-encomendar { display: flex; gap: 8px; width: 100%; }
+.qtd-carrinho { width: 64px; padding: 10px; border: 2px solid #3e2723; background-color: #eaddcf; font-family: 'Special Elite', monospace; font-size: 1.1rem; color: #3e2723; box-sizing: border-box; }
+.qtd-form { display: flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.qtd-input { width: 64px; padding: 8px; border: 2px solid #3e2723; background-color: #eaddcf; font-family: 'Special Elite', monospace; font-size: 1.1rem; color: #3e2723; box-sizing: border-box; }
+.qtd-btn { padding: 6px 10px; font-size: 0.85rem; }
+.carrinho-total { text-align: right; font-family: 'Rye', cursive; font-size: 1.5rem; margin: 15px 0; border-top: 2px dashed #3e2723; padding-top: 12px; }
+.remover-link { color: #8b0000; font-weight: bold; }
+.finalizar-compra { margin-top: 15px; }
+
+/* ===================== Tabelas de dados ===================== */
+.tabela { width: 100%; border-collapse: collapse; font-size: 1.02rem; text-align: left; }
+.tabela th { font-family: 'Rye', cursive; font-weight: normal; padding: 8px 10px; border-bottom: 2px solid #3e2723; }
+.tabela td { padding: 10px; border-bottom: 1px dashed #8d6e63; vertical-align: middle; }
+.tabela tr:hover td { background-color: #f7efe0; }
+
 @media (max-width: 600px) {
     body { padding: 12px 16px; }
     header h1 { font-size: 2.2rem; }

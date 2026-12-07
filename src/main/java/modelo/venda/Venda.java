@@ -12,6 +12,7 @@ public class Venda {
     private Integer id;
     private LocalDateTime dataHora;
     private Integer usuarioId;
+    private String usuarioNome;
     private List<VendaProduto> itens = new ArrayList<>();
 
     public Integer getId() {
@@ -36,6 +37,14 @@ public class Venda {
 
     public void setUsuarioId(Integer usuarioId) {
         this.usuarioId = usuarioId;
+    }
+
+    public String getUsuarioNome() {
+        return usuarioNome;
+    }
+
+    public void setUsuarioNome(String usuarioNome) {
+        this.usuarioNome = usuarioNome;
     }
 
     public List<VendaProduto> getItens() {
